@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<title>Tune H</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0 maximum-scale=1.0 user-scalable=no" charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="apple-itunes-app" content="app-id=id6446927821" />
+<!-- <meta name="apple-itunes-app" content="app-id=id6446927821, app-argument=ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee" /> -->
+<meta name="apple-itunes-app" content="app-id=id6446927821, app-argument=https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=https://qa-m.digitallina.com/landing/marketing/guarantee" />
+    
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0XWB2YJ0J"></script>
+
+<!-- head meta에 이미지, 제목, 내용 추가 -->
+
+<script type="text/javascript">
+
+let targetUrl = "https://qa-m.digitallina.com/landing/marketing/guarantee"
+//let targetUrl = ""
+//let universalLinkUrl = "https://rekindle-nag-jacket.ngrok-free.dev/applinks?url=https://m.lina.co.kr/landing/marketing/guarantee";
+let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=";
+//let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/applinks";
+
+
+// DEV
+let deepLinkUrl = "tunehapp-url://dev.tune-h.com/authmail?a=245&b=245";
+
+// QA
+//let deepLinkUrl = "ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee";
+
+// PROD
+//let deepLinkUrl = "ldcapp-url://m.lina.co.kr/landing/marketing/guarantee";
+
+
+
+let IOSInstallUrl =  "https://itunes.apple.com/app/id6446927821";
+let AOSInstallUrl =  "market://details?id=lina.channel.ldc.app";
+
+function fnGoTuneH(){
+	var userAgent = navigator.userAgent;
+	var visitTime = (new Date()).getTime();
+
+	if(userAgent.match(/iPhone/)) { //아이폰일때
+		setTimeout(function() {
+			if ((new Date()).getTime() - visitTime < 3000) {
+				location.href = "https://apps.apple.com/us/app/tune-h/id1579275132";
+			}
+		},
+		2500
+	);
+
+	setTimeout(function() { location.href = "tunehApp://?vdata=245"; } ,0);
+
+	}
+	else if(userAgent.match(/Android/)) { //안드로이드일 때
+		if("https://dev.tune-h.com" == "https://www.tune-h.com"){
+			location.href = 'intent:\/\/authmail?vdata=245#Intent;scheme=tunehapp;package=com.ck.health.dev;end';
+		}else{
+			location.href = 'intent:\/\/authmail?vdata=245#Intent;scheme=tunehapp;package=com.ck.health;end';
+		}
+	}
+}
+
+function fnGoTuneH1(){
+	var userAgent = navigator.userAgent;
+	var visitTime = (new Date()).getTime();
+
+	if(userAgent.match(/iPhone/)) { //아이폰일때
+		setTimeout(function() {
+			if ((new Date()).getTime() - visitTime < 3000) {
+				location.href = "https://apps.apple.com/us/app/tune-h/id1579275132";
+			}
+		},
+		2500
+	);
+
+	    setTimeout(function() { location.href = "tunehApp://?vdata=245"; } ,0);
+	}
+	else if(userAgent.match(/Android/)) { //안드로이드일 때
+		//location.href = 'intent:\/\/authmail?vdata=245#Intent;scheme=tunehapp;package=com.ck.health.dev;end';
+        location.href = deepLinkUrl;
+	}
+}
+
+
+
+</script>
+
+
+</head>
+
+
+<body class="type_walkthrough page bridge" > <!-- onload="fnGoApp();" -->
+	<div class="page-slide">
+        <div class="walk_tit">
+            <h2>Tune H와 함께 건강한<br>라이프를 시작해 볼까요?</h2>
+        </div>
+    </div>
+    <div class="btn_wrappp">
+	    <ul>
+		    <li></li><button type="button" onclick="fnGoTuneH();" class="btn_load">Tune H 열기</button></li>
+			<li></li><button type="button" onclick="fnGoTuneH1();" class="btn_load">LDC APP 열기</button></li>
+	  </ul>
+    </div>
+
+</body>
+<script>
+//fnGoApp();
+</script>
+</html>
