@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<title>딥링크 테스트</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0 maximum-scale=1.0 user-scalable=no" charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="apple-itunes-app" content="app-id=id6446927821" />
+<meta name="apple-itunes-app" content="app-id=id6446927821, app-argument=ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee" />
+
+
+<script type="text/javascript">
+
+//let universalLinkUrl = "https://rekindle-nag-jacket.ngrok-free.dev/applinks?url=https://m.lina.co.kr/landing/marketing/guarantee";
+//let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/event/app-push/test?url=";
+let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=";
+//let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/event?url=";
+//let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/app-push?url=";
+//let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/apppush/a.html";
+//let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/apppush?url=";
+
+
+// dev
+//let targetUrl = "https://dev-m.digitallina.com/landing/marketing/guarantee"
+
+// qa
+let targetUrl = "https://qa-m.digitallina.com/landing/marketing/guarantee";
+//let targetUrl = "";
+
+// prd
+//let targetUrl = "https://m.lina.co.kr/landing/marketing/guarantee"
+
+
+// dev
+//let universalLinkUrl = "https://dev-m.digitallina.com/applinks?url=";
+
+// qa
+//let universalLinkUrl = "https://qa-m.digitallina.com/applinks?url=";
+
+// prd
+//let universalLinkUrl = "https://m.lina.co.kr/applinks?url=";
+
+
+let IOSInstallUrl =  "https://itunes.apple.com/app/id6446927821";
+let AOSInstallUrl =  "market://details?id=lina.channel.ldc.app";
+
+function fnGoLDCAppIOS() { // fnGoLDCAppIOS2 앱 univeral 방식    사파리브라우저(O),chrome(X),kakao 브라우저(X)
+   	
+	var userAgent = navigator.userAgent;
+	var visitTime = (new Date()).getTime();
+
+	if(userAgent.match(/iPhone/)) { //아이폰일때
+		setTimeout(function() {
+			if ((new Date()).getTime() - visitTime < 3000) {
+				location.href = IOSInstallUrl;
+			}
+		},
+		2500);
+
+		
+		//alert(userAgent);
+		
+		const isSafari =  /Safari/i.test(userAgent) && 
+                     !/CriOS/i.test(userAgent) && 
+                     !/FxiOS/i.test(userAgent) && 
+                     !/KAKAOTALK/i.test(userAgent) && 
+                     !/NAVER/i.test(userAgent);
+
+		
+		
+		//alert(isSafari);
+
+		setTimeout(function() { location.href = universalLinkUrl+targetUrl; } ,0);
+	}
+
+}
+
+
+function fnGoLDCAppAndroid() {     // fnGoLDCAppAndroid1 App Links 방식 , 삼성브라우저(O),chrome(0),kakao 브라우저(X)
+		
+	setTimeout(function() { location.href = universalLinkUrl+targetUrl; } ,0);
+		
+}
+
+function fnGoLDCApp() {
+
+	var userAgent = navigator.userAgent;
+
+	if(userAgent.match(/iPhone|iPad/)) { //
+		fnGoLDCAppIOS();
+	} else {
+		fnGoLDCAppAndroid();
+	}
+}
+
+
+
+</script>
+
+
+</head>
+</head>\
+
+<body class="type_walkthrough page bridge" > <!-- onload="fnGoApp();" -->
+	<div class="page-slide">
+        <div class="walk_tit">
+            <h2>딥링크 테스트</h2>
+        </div>
+    </div>
+    <div class="btn_wrappp">
+	    <ul>
+		    <li></li><button type="button" onclick="fnGoLDCApp();" class="btn_load">LDC APP 열기</button></li>
+			<li><a href="https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=https://qa-m.digitallina.com/landing/marketing/guarantee">Universal 링크 클릭</a></li>
+	  </ul>
+    </div>
+
+</body>
+<script>
+//fnGoApp();
+</script>
+</html>

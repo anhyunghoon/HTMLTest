@@ -8,7 +8,9 @@
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 <meta name="apple-itunes-app" content="app-id=id6446927821" />
-<meta name="apple-itunes-app" content="app-id=id6446927821, app-argument=ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee" />
+<!-- <meta name="apple-itunes-app" content="app-id=id6446927821, app-argument=ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee" /> -->
+<meta name="apple-itunes-app" content="app-id=id6446927821, app-argument=https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=https://qa-m.digitallina.com/landing/marketing/guarantee" />
+    
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0XWB2YJ0J"></script>
 <script>
@@ -33,8 +35,10 @@
 <script type="text/javascript">
 
 let targetUrl = "https://qa-m.digitallina.com/landing/marketing/guarantee"
+//let targetUrl = ""
 //let universalLinkUrl = "https://rekindle-nag-jacket.ngrok-free.dev/applinks?url=https://m.lina.co.kr/landing/marketing/guarantee";
 let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=";
+//let universalLinkUrl = "https://gruffly-eliminate-spray.ngrok-free.dev/applinks";
 
 
 // DEV
@@ -153,7 +157,9 @@ function fnGoLDCAppIOS3() { 			// fnGoLDCAppIOS3 외부 스키마 딥링크 방�
 
 function fnGoLDCAppIOS2() { // fnGoLDCAppIOS2 앱 univeral 방식    사파리브라우저(O),chrome(X),kakao 브라우저(X)
 
-	setTimeout(function() { location.href = universalLinkUrl+targetUrl; } ,0);
+	alert(universalLinkUrl+targetUrl);
+
+	location.href = universalLinkUrl+targetUrl;
 	/*
    	
 	var userAgent = navigator.userAgent;
@@ -183,7 +189,6 @@ function fnGoLDCAppIOS2() { // fnGoLDCAppIOS2 앱 univeral 방식    사파리�
 		setTimeout(function() { location.href = universalLinkUrl+targetUrl; } ,0);
 	}
 	*/
-
 }
 
 function fnGoLDCAppIOS_good(){ // fnGoLDCAppIOS_good 베스트 univeral & 앱 딥링크 혼용 방식. 사파리브라우저(O),chrome(0),kakao 브라우저(O)
@@ -284,9 +289,9 @@ function fnGoLDCApp() {
 	if(userAgent.match(/iPhone|iPad/)) { //
 		//fnGoLDCAppIOS();
 		//fnGoLDCAppIOS4();
-		//fnGoLDCAppIOS2();
-		alert("/open-app.html?productId=1000");
-		location.href ="/open-app.html?productId=1000";
+		fnGoLDCAppIOS2();
+		//alert("/open-app.html?productId=1000");
+		//location.href ="/open-app.html?productId=1000";
 	} else {
 		//fnGoLDCAppAndroid();
 		//fnGoLDCAppAndroid2();
@@ -574,6 +579,32 @@ function openNewWindow() {
     window.open('https://example.com');
 }
 
+function fnGoTuneH(){
+	var userAgent = navigator.userAgent;
+	var visitTime = (new Date()).getTime();
+
+	if(userAgent.match(/iPhone/)) { //아이폰일때
+		setTimeout(function() {
+			if ((new Date()).getTime() - visitTime < 3000) {
+				location.href = "https://apps.apple.com/us/app/tune-h/id1579275132";
+			}
+		},
+		2500
+	);
+
+	setTimeout(function() { location.href = "tunehApp://?vdata=245"; } ,0);
+
+	}
+	else if(userAgent.match(/Android/)) { //안드로이드일 때
+		if("https://dev.tune-h.com" == "https://www.tune-h.com"){
+			location.href = 'intent:\/\/authmail?vdata=245#Intent;scheme=tunehapp;package=com.ck.health.dev;end';
+		}else{
+			location.href = 'intent:\/\/authmail?vdata=245#Intent;scheme=tunehapp;package=com.ck.health;end';
+		}
+	}
+}
+
+
 </script>
 
 <script type="text/javascript">
@@ -652,7 +683,7 @@ digitalData ={
 			<li><a href="https://anhyunghoon.github.io/HTMLTest/.well-known/apple-app-site-association">aasa 링크 클릭</a></li>
 			<li><a href="https://gruffly-eliminate-spray.ngrok-free.dev/.well-known/apple-app-site-association">aasa 링크 클릭</a></li>
 			<li><a href="https://gruffly-eliminate-spray.ngrok-free.dev/index.html">ngrok index 링크 클릭</a></li>
-			<li><a href="https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=https://dev-m.digitallina.com/landing/marketing/guarantee">Universal 링크 클릭</a></li>
+			<li><a href="https://gruffly-eliminate-spray.ngrok-free.dev/applinks?url=https://qa-m.digitallina.com/landing/marketing/guarantee">Universal 링크 클릭</a></li>
 			<li><a href="https://gruffly-eliminate-spray.ngrok-free.dev/applinks">Universal 링크 클릭(1)</a></li>
 	
 			<li><a href="https://rekindle-nag-jacket.ngrok-free.dev/.well-known/apple-app-site-association">aasa 링크 클릭</a></li>

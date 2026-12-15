@@ -1,0 +1,22 @@
+{
+  "on_request": [],
+  "on_response": [
+    {
+      "expressions": [
+        "req.url.path.startsWith('/.well-known/apple-app-site-association')"
+      ],
+      "actions": [
+        {
+          "type": "custom-response",
+          "config": {
+            "headers": {
+              "set": {
+                "content-type": "application/json"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<title>딥링크 테스트</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0 maximum-scale=1.0 user-scalable=no" charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+
+
+<script type="text/javascript">
+
+
+
+// DEV
+//let deepLinkUrl = "ldcapp-url://dev-m.digitallina.com/landing/marketing/guarantee";
+
+// QA
+let deepLinkUrl = "ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee";
+
+// PROD
+//let deepLinkUrl = "ldcapp-url://m.lina.co.kr/landing/marketing/guarantee";
+
+
+// dev
+//let targetUrl = "https://dev-m.digitallina.com/landing/marketing/guarantee"
+
+// qa
+let targetUrl = "https://qa-m.digitallina.com/landing/marketing/guarantee"
+
+// prd
+//let targetUrl = "https://m.lina.co.kr/landing/marketing/guarantee"
+
+
+
+let IOSInstallUrl =  "https://itunes.apple.com/app/id6446927821";
+let AOSInstallUrl =  "market://details?id=lina.channel.ldc.app";
+let isReloaded = false;
+
+
+function fnGoLDCAppIOS1() { 			// fnGoLDCAppIOS3 외부 스키마 딥링크 방식. 사파리브라우저(O),chrome(O),kakao 브라우저(O)
+	
+	var userAgent = navigator.userAgent;   	
+	var visitTime = (new Date()).getTime();
+
+	// ✅ 타이머 ID를 변수에 저장
+	var appStoreTimer = setTimeout(function () {
+		if ((new Date()).getTime() - visitTime < 3000) {
+			location.href = IOSInstallUrl;
+		}
+	}, 2500);
+
+	const isSafari = /Safari/i.test(userAgent) &&
+		!/CriOS/i.test(userAgent) &&
+		!/FxiOS/i.test(userAgent) &&
+		!/KAKAOTALK/i.test(userAgent) &&
+		!/NAVER/i.test(userAgent);
+
+	location.href = deepLinkUrl ;
+	//setTimeout(function() { location.href = deepLinkUrl ; } ,0);
+
+}
+
+function fnGoLDCAppIOS(){
+	/*
+	var userAgent = navigator.userAgent;
+	var visitTime = (new Date()).getTime();
+
+	var hidden = false;
+
+	const storeUrl = "https://apps.apple.com/app/id6446927821";
+	const appUrl = "ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee";
+	const timer = setTimeout(function () {
+
+		if (!hidden) {
+			location.href = storeUrl;
+		}
+
+	}, 2000);
+
+	document.addEventListener("visibilitychange", function () {
+
+		if (document.hidden) {
+			hidden = true;
+			clearTimeout(timer);
+		}
+
+	});
+
+	location.href = appUrl;
+	*/
+	
+		const appUrl = "ldcapp-url://qa-m.digitallina.com/landing/marketing/guarantee";
+
+		const storeUrl = "https://apps.apple.com/app/id6446927821";
+
+		const iframe = document.createElement("iframe");
+
+		iframe.style.display = "none";
+		iframe.src = appUrl;
+
+		document.body.appendChild(iframe);
+
+		setTimeout(function () {
+			location.href = storeUrl;
+		}, 1500);
+
+		location.href = appUrl ;
+
+}
+
+
+
+
+function fnGoLDCAppAndroid() { // fnGoLDCAppAndroid2 // Custom Url Scheme 방식. 삼성브라우저(O),chrome(0),kakao 브라우저(O)
+
+	/*
+	// DEV
+
+	location.href =
+			'intent://dev-m.digitallina.com/landing/marketing/guarantee#Intent;' +
+			'scheme=ldcapp-url;' +
+			'package=lina.channel.ldc.app.dev;' +
+			'S.browser_fallback_url=' +
+				encodeURIComponent(
+  					AOSInstallUrl
+				) +
+	';end';
+
+	*/
+	
+	// QA
+
+	location.href =
+			'intent://qa-m.digitallina.com/landing/marketing/guarantee#Intent;' +
+			'scheme=ldcapp-url;' +
+			'package=lina.channel.ldc.app.qa;' +
+			'S.browser_fallback_url=' +
+				encodeURIComponent(
+  					AOSInstallUrl
+				) +
+	';end';
+
+	// Prod
+	/*
+	location.href =
+			'intent://m.lina.co.kr/landing/marketing/guarantee#Intent;' +
+			'scheme=ldcapp-url;' +
+			'package=lina.channel.ldc.app;' +
+			'S.browser_fallback_url=' +
+				encodeURIComponent(
+  					AOSInstallUrl
+				) +
+	';end';
+	*/
+
+
+	/*
+	var userAgent = navigator.userAgent;
+	var visitTime = (new Date()).getTime();
+	
+	setTimeout(function() {
+			if ((new Date()).getTime() - visitTime < 3000) {
+				const targetPath = encodeURIComponent(deepLinkUrl);
+				//const storeUrl = `https://play.google.com/store/apps/details?id=lina.channel.ldc.app&referrer=${targetPath}`;
+				const storeUrl = `market://details?id=lina.channel.ldc.app&referrer=${targetPath}`;
+				location.href = storeUrl;
+				
+			}
+		},2500);
+
+	location.href = deepLinkUrl;
+	*/
+	
+
+}
+
+
+function fnGoLDCApp() {
+
+	var userAgent = navigator.userAgent;
+
+	if(userAgent.match(/iPhone|iPad/)) { //
+		fnGoLDCAppIOS();
+	} else {
+		fnGoLDCAppAndroid();
+	}
+}
+
+ // 새로고침 함수
+function refreshPage() {
+
+	if (isReloaded) {
+		return;
+	}
+
+	isReloaded = true;
+
+	console.log("페이지 새로고침");
+
+	location.reload();
+}
+
+// 백그라운드 → 포그라운드 복귀 감지
+document.addEventListener(
+	"visibilitychange",
+	function () {
+
+		// 다시 화면이 보이면
+		if (!document.hidden) {
+			alert("visibilitychange");
+			refreshPage();
+			
+		}
+	}
+);
+
+// Safari BFCache 대응
+window.addEventListener(
+	"pageshow",
+	function (event) {
+
+		// 캐시 복귀
+		if (event.persisted) {
+			alert("pageshow");
+
+			refreshPage();
+		}
+	}
+);
+
+// 일부 브라우저 대응
+window.addEventListener(
+	"focus",
+	function () {
+		alert("focus");
+		refreshPage();
+	}
+);
+
+
+
+</script>
+
+
+</head>
+</head>\
+
+<body class="type_walkthrough page bridge" > <!-- onload="fnGoApp();" -->
+	<div class="page-slide">
+        <div class="walk_tit">
+            <h2>딥링크 테스트</h2>
+        </div>
+    </div>
+    <div class="btn_wrappp">
+	    <ul>
+		    <li></li><button type="button" onclick="fnGoLDCApp();" class="btn_load">LDC APP 열기</button></li>
+	  </ul>
+    </div>
+
+</body>
+<script>
+//fnGoApp();
+</script>
+</html>
