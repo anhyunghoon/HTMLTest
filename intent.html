@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>금융 앱 연동 테스트</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 25px;
+            background: #f5f6f8;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 10px;
+            background: #3182f6;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .description {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>금융 앱 연동 테스트</h2>
+
+<p class="description">
+    Android WebView에서 금융 앱 호출 테스트
+</p>
+
+<!-- 1. 토스 앱 실행 -->
+<button onclick="openToss()">
+    1. 토스 앱 실행
+</button>
+
+<!-- 2. 토스페이 결제 화면 -->
+<button onclick="openTossPay()">
+    2. 토스페이 결제 화면
+</button>
+
+<!-- 3. 일반 URL Scheme -->
+<button onclick="openTossScheme()">
+    3. URL Scheme 호출
+</button>
+
+<script>
+
+    // 1. 토스 앱 실행
+    function openToss() {
+
+        location.href =
+            "intent://#Intent;" +
+            "scheme=supertoss;" +
+            "package=viva.republica.toss;" +
+            "end";
+    }
+
+
+    // 2. 토스페이 결제 화면 호출
+    function openTossPay() {
+
+        // 실제 결제 시 서버에서 발급받은 payToken 사용
+        var payToken = "YOUR_PAY_TOKEN";
+
+        location.href =
+            "intent://pay?payToken=" + payToken +
+            "#Intent;" +
+            "scheme=supertoss;" +
+            "package=viva.republica.toss;" +
+            "end";
+    }
+
+
+    // 3. 일반 URL Scheme 호출
+    function openTossScheme() {
+
+        location.href = "supertoss://";
+    }
+
+</script>
+
+</body>
+</html>
