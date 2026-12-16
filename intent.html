@@ -30,6 +30,12 @@
             cursor: pointer;
         }
 
+        #result {
+            margin-top: 20px;
+            color: #555;
+            font-size: 14px;
+        }
+
         .description {
             color: #666;
             font-size: 13px;
@@ -64,6 +70,16 @@
 <button onclick="openLPoint()">
     4. 롯데멤버 실행
 </button>
+
+<button onclick="openTossIos()">
+    1. 토스 앱 실행(ios)
+</button>
+
+<button onclick="openLotteAppCardIos()">
+    2. 롯데앱카드 실행(ios)
+</button>
+
+<p id="result">실행할 금융 앱을 선택하세요.</p>
 
 
 
@@ -111,6 +127,33 @@
             "end";
 
         location.href = url;
+    }
+
+     // 토스 앱 실행
+    function openTossIos() {
+
+        openFinancialApp(
+            "supertoss://",
+            "토스"
+        );
+    }
+
+    // 롯데앱카드 실행
+    function openLotteAppCardIos() {
+
+        openFinancialApp(
+            "lotteappcard://",
+            "롯데앱카드"
+        );
+    }
+
+    // 금융 앱 공통 실행
+    function openFinancialApp(schemeUrl, appName) {
+
+        document.getElementById("result").innerText =
+            appName + " 실행 요청";
+
+        window.location.href = schemeUrl;
     }
 
 
